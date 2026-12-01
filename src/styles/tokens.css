@@ -1,0 +1,27 @@
+:root {
+  /* Palette */
+  --ivory: #f7f1ea;
+  --sand: #eaddd0;
+  --blush: #e7cfc7;
+  --mulberry: #6a3b50;
+  --mulberry-deep: #4a2536;
+  --ink: #231a1d;
+  --ink-soft: #5b4e52;
+  --white: #ffffff;
+
+  /* Shape */
+  --radius-card: 28px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px 28px 28px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Bodoni Moda", Georgia, serif;
+  --font-body: "Jost", "DM Sans", system-ui, -apple-system, sans-serif;
+
+  /* Layout */
+  --page-x: clamp(1.25rem, 5vw, 5.5rem);
+  --max-w: 1440px;
+}

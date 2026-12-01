@@ -1,0 +1,48 @@
+/* Section-level refinements that sit on top of layout.css */
+
+/* Cursor label for gallery (desktop only) */
+.gallery__cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  display: none;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--mulberry);
+  color: var(--ivory);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  .gallery__cursor {
+    display: block;
+  }
+}
+
+/* Slight stagger base states (JS overrides) */
+[data-hero-eyebrow],
+[data-hero-text],
+[data-hero-actions] {
+  will-change: transform, opacity;
+}
+
+/* Announcement hide on scroll (JS toggles) */
+.announcement.is-hidden {
+  transform: translateY(-100%);
+}
+
+.announcement {
+  transition: transform 0.4s var(--ease-out);
+}
+
+/* Prevent layout shift in testimonial stage */
+.testimonials__slides {
+  contain: layout paint;
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" role="img">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8b6ad"/>
+      <stop offset="55%" stop-color="#c79f9a"/>
+      <stop offset="100%" stop-color="#b08a86"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="clip"><rect width="900" height="1200"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="900" height="1200" fill="url(#g)"/>
+    <rect width="900" height="1200" fill="url(#glow)"/>
+    <circle cx="702" cy="864" r="315" fill="#ffffff" opacity="0.06"/>
+    <rect width="900" height="1200" filter="url(#grain)" opacity="0.05"/>
+  </g>
+</svg>

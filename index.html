@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maison Aurelle — Beauty, Care & Personality</title>
+    <meta
+      name="description"
+      content="Maison Aurelle is a premium beauty salon offering hair, color, nails, brows and treatments. An experience of care, self-esteem and appreciation for who you truly are."
+    />
+    <meta name="theme-color" content="#F7F1EA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Maison Aurelle — Beauty, Care & Personality" />
+    <meta
+      property="og:description"
+      content="Your beauty deserves a moment of its own. Hair, color, nails, brows and treatments in a space made for you."
+    />
+    <meta property="og:image" content="/images/hero-bg.svg" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="announcement" data-announcement>
+      <p>Now booking for the season — limited appointments each week.</p>
+    </div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" data-wordmark>Maison Aurelle</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#features">Why Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--pill btn--header" href="#" data-booking>Book Now</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="mobile-menu" data-mobile-menu aria-hidden="true">
+      <nav aria-label="Mobile">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#features">Why Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn--pill" href="#" data-booking>Book Now</a>
+    </div>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero" data-hero>
+        <div class="hero__media">
+          <img
+            class="hero__img"
+            src="/images/hero-bg.svg"
+            alt="Bright, sophisticated salon interior with soft natural light"
+            width="1920"
+            height="1080"
+            fetchpriority="high"
+            data-hero-img
+          />
+          <div class="hero__overlay" data-hero-overlay></div>
+        </div>
+
+        <div class="hero__content">
+          <p class="eyebrow hero__eyebrow" data-hero-eyebrow>Beauty, care &amp; personality.</p>
+          <h1 class="hero__title" data-hero-title>
+            <span class="line"><span>Your beauty deserves a</span></span>
+            <span class="line"><span><em>moment</em> of its own.</span></span>
+          </h1>
+          <p class="hero__text" data-hero-text>
+            More than transforming your look, we want to offer an experience of care, self-esteem
+            and appreciation for who you truly are.
+          </p>
+          <div class="hero__actions" data-hero-actions>
+            <a class="btn btn--pill btn--light" href="#" data-booking>Book my appointment</a>
+            <a class="btn btn--pill btn--ghost" href="#services">Explore our services</a>
+          </div>
+        </div>
+
+        <div class="hero__rail" data-hero-rail aria-hidden="true">
+          <figure class="hero-card" data-hero-card>
+            <img src="/images/hero-card-1.svg" alt="" width="600" height="800" loading="lazy" />
+            <figcaption>Hair</figcaption>
+          </figure>
+          <figure class="hero-card" data-hero-card>
+            <img src="/images/hero-card-2.svg" alt="" width="600" height="800" loading="lazy" />
+            <figcaption>Color</figcaption>
+          </figure>
+          <figure class="hero-card" data-hero-card>
+            <img src="/images/hero-card-3.svg" alt="" width="600" height="800" loading="lazy" />
+            <figcaption>Nails</figcaption>
+          </figure>
+          <figure class="hero-card" data-hero-card>
+            <img src="/images/hero-card-4.svg" alt="" width="600" height="800" loading="lazy" />
+            <figcaption>Brows</figcaption>
+          </figure>
+        </div>
+
+        <div class="hero__bigword" data-hero-bigword aria-hidden="true">Beauty · Care · Personality</div>
+
+        <div class="hero__scroll" data-hero-scroll>
+          <span>Scroll</span>
+          <i><b data-hero-progress></b></i>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="services" id="services" data-services>
+        <div class="services__track" data-services-track>
+          <div class="services__intro" data-services-intro>
+            <p class="eyebrow">Our specialties</p>
+            <h2 class="h2">Everything to reveal your <em>best self</em>.</h2>
+            <p class="section-sub">
+              A selection of services designed to care for you the way you deserve.
+            </p>
+            <a class="btn btn--pill" href="#services">View all services <span class="arrow">→</span></a>
+          </div>
+          <div class="services__cards" data-services-cards></div>
+        </div>
+        <div class="services__progress" aria-hidden="true">
+          <span data-services-count>01 / 05</span>
+          <i><b data-services-bar></b></i>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about" id="about" data-about>
+        <div class="about__text">
+          <p class="eyebrow">A space made for you</p>
+          <h2 class="h2" data-about-title>
+            <span class="line"><span>Beauty in every detail.</span></span>
+            <span class="line"><span><em>Care</em> in every moment.</span></span>
+          </h2>
+          <p data-about-p>
+            We believe everyone has a beauty that is uniquely theirs. That's why we bring together
+            technique, sensitivity and attention to detail to create experiences that honor your
+            individuality.
+          </p>
+          <p data-about-p>
+            Here, every appointment is designed to help you feel good, confident and special.
+          </p>
+          <a class="btn btn--pill btn--ghost" href="#gallery">Discover our space <span class="arrow">→</span></a>
+        </div>
+        <div class="about__media">
+          <div class="about__main" data-about-main>
+            <img src="/images/about-main.svg" alt="Stylist caring for a client's hair in a warm, elegant salon" width="900" height="1125" loading="lazy" />
+          </div>
+          <div class="about__secondary" data-about-secondary>
+            <img src="/images/about-secondary.svg" alt="Detail of salon tools and soft textures" width="500" height="500" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="features" id="features" data-features>
+        <div class="features__head">
+          <p class="eyebrow">More than a salon</p>
+          <h2 class="h2">An experience designed around <em>you</em>.</h2>
+        </div>
+        <div class="features__grid" data-features-grid></div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="gallery" id="gallery" data-gallery>
+        <div class="gallery__head">
+          <p class="eyebrow">Beauty that inspires</p>
+          <h2 class="h2">Every detail tells a <em>story</em>.</h2>
+          <p class="section-sub">
+            Explore a glimpse of our work and discover the possibilities for your next transformation.
+          </p>
+        </div>
+        <div class="gallery__rows" data-gallery-rows>
+          <div class="gallery__row" data-gallery-row-a></div>
+          <div class="gallery__row" data-gallery-row-b></div>
+        </div>
+        <a class="btn btn--pill btn--ghost" href="#" data-instagram>Follow us on Instagram <span class="arrow">→</span></a>
+      </section>
+
+      <!-- MANIFESTO -->
+      <section class="manifesto" data-manifesto>
+        <div class="manifesto__media">
+          <img src="/images/manifesto-bg.svg" alt="" width="1920" height="1080" loading="lazy" data-manifesto-img />
+          <div class="manifesto__overlay"></div>
+        </div>
+        <div class="manifesto__content">
+          <h2 class="manifesto__title">
+            <span data-manifesto-line>Your moment.</span>
+            <span data-manifesto-line>Your style.</span>
+            <span data-manifesto-line>Your essence.</span>
+          </h2>
+          <div class="manifesto__text" data-manifesto-text>
+            <p>We believe taking care of your beauty is also a way of taking care of yourself.</p>
+            <p>That's why every detail matters: from the moment you walk in to the final result.</p>
+            <p>
+              We want you to leave not only with a new look, but with that special feeling of having
+              set aside time for yourself.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="testimonials" id="reviews" data-testimonials>
+        <div class="testimonials__head">
+          <p class="eyebrow">Loved by our clients</p>
+          <h2 class="h2">Kind words from those who've been <em>here</em>.</h2>
+          <p class="section-sub">See what our clients say about their experience with us.</p>
+        </div>
+        <div class="testimonials__stage" data-testimonials-stage aria-live="polite">
+          <div class="testimonials__stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testimonials__slides" data-testimonials-slides></div>
+          <div class="testimonials__controls">
+            <button type="button" data-testimonial-prev aria-label="Previous testimonial">←</button>
+            <span data-testimonial-count>01 / 03</span>
+            <button type="button" data-testimonial-next aria-label="Next testimonial">→</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOKING -->
+      <section class="booking" data-booking-section>
+        <div class="booking__media">
+          <img src="/images/booking-bg.svg" alt="" width="1920" height="1080" loading="lazy" />
+          <div class="booking__overlay"></div>
+        </div>
+        <div class="booking__content">
+          <p class="eyebrow">Your next moment starts here</p>
+          <h2 class="h2">Shall we reserve a <em>moment</em> for you?</h2>
+          <p>Choose your service, find the best time and come enjoy a special experience.</p>
+          <a class="btn btn--pill btn--light btn--magnetic" href="#" data-booking>Book via WhatsApp</a>
+          <p class="booking__aux" data-booking-aux>We're waiting for you!</p>
+        </div>
+      </section>
+
+      <!-- LOCATION & CONTACT -->
+      <section class="location" id="contact" data-location>
+        <div class="location__info">
+          <p class="eyebrow">It will be a pleasure to welcome you</p>
+          <h2 class="h2">Find your way to <em>us</em>.</h2>
+          <p class="section-sub">Come see our space and allow yourself to enjoy this experience.</p>
+          <dl class="location__list">
+            <div><dt>Address</dt><dd>[Salon address]</dd></div>
+            <div><dt>Hours</dt><dd>[Days and opening hours]</dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="#" data-booking>[Contact number]</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href="#" data-instagram>[@instagram]</a></dd></div>
+          </dl>
+        </div>
+        <div class="location__map" aria-label="Illustrative map placeholder">
+          <div class="map__grid"></div>
+          <div class="map__pin">Maison Aurelle</div>
+          <!-- Replace this block with a real Google Maps embed when available -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" data-footer>
+      <div class="footer__wordmark" data-footer-wordmark>Maison Aurelle</div>
+      <div class="footer__meta">
+        <p>Beauty in every detail. Care in every moment.</p>
+        <p class="footer__copy">© <span data-year>2026</span> <span data-salon-name>Maison Aurelle</span>. All rights reserved.</p>
+      </div>
+      <div class="footer__thumbs" data-footer-thumbs></div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#features">Why Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </footer>
+
+    <div class="gallery__cursor" aria-hidden="true">View</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
