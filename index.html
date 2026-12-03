@@ -15,8 +15,10 @@
       property="og:description"
       content="Your beauty deserves a moment of its own. Hair, color, nails, brows and treatments in a space made for you."
     />
-    <meta property="og:image" content="/images/hero-bg.svg" />
+    <meta property="og:image" content="/images/hero-bg.webp" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/images/hero-bg.webp" media="(min-width: 769px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/hero-bg-mobile.webp" media="(max-width: 768px)" fetchpriority="high" />
     <style>
       /* Critical preloader shell so the first paint never flashes the hero */
       .preloader {
@@ -106,15 +108,24 @@
       <!-- HERO -->
       <section class="hero" data-hero>
         <div class="hero__media">
-          <img
-            class="hero__img"
-            src="/images/hero-bg.svg"
-            alt="Bright, sophisticated salon interior with soft natural light"
-            width="1920"
-            height="1080"
-            fetchpriority="high"
-            data-hero-img
-          />
+          <picture class="hero__picture">
+            <source
+              media="(max-width: 768px)"
+              srcset="/images/hero-bg-mobile.webp"
+              width="2160"
+              height="3840"
+            />
+            <img
+              class="hero__img"
+              src="/images/hero-bg.webp"
+              alt="Bright, sophisticated salon interior with soft natural light"
+              width="3840"
+              height="2160"
+              fetchpriority="high"
+              decoding="async"
+              data-hero-img
+            />
+          </picture>
           <div class="hero__overlay" data-hero-overlay></div>
         </div>
 
@@ -136,19 +147,19 @@
 
         <div class="hero__rail" data-hero-rail aria-hidden="true">
           <figure class="hero-card" data-hero-card>
-            <img src="/images/hero-card-1.svg" alt="" width="600" height="800" loading="lazy" />
+            <img src="/images/hero-card-1.webp" alt="Client with softly waved caramel hair" width="1792" height="2389" loading="lazy" />
             <figcaption>Hair</figcaption>
           </figure>
           <figure class="hero-card" data-hero-card>
-            <img src="/images/hero-card-2.svg" alt="" width="600" height="800" loading="lazy" />
+            <img src="/images/hero-card-2.webp" alt="Colorist applying color to hair with a brush" width="1792" height="2389" loading="lazy" />
             <figcaption>Color</figcaption>
           </figure>
           <figure class="hero-card" data-hero-card>
-            <img src="/images/hero-card-3.svg" alt="" width="600" height="800" loading="lazy" />
+            <img src="/images/hero-card-3.webp" alt="Hands with a soft nude manicure" width="1792" height="2389" loading="lazy" />
             <figcaption>Nails</figcaption>
           </figure>
           <figure class="hero-card" data-hero-card>
-            <img src="/images/hero-card-4.svg" alt="" width="600" height="800" loading="lazy" />
+            <img src="/images/hero-card-4.webp" alt="Precisely shaped brows" width="1792" height="2389" loading="lazy" />
             <figcaption>Brows</figcaption>
           </figure>
         </div>
@@ -204,10 +215,10 @@
         </div>
         <div class="about__media">
           <div class="about__main" data-about-main data-cursor="view">
-            <img src="/images/about-main.svg" alt="Stylist caring for a client's hair in a warm, elegant salon" width="900" height="1125" loading="lazy" />
+            <img src="/images/about-main.webp" alt="Stylist and client smiling together in a warm, elegant salon" width="1792" height="2240" loading="lazy" />
           </div>
           <div class="about__secondary" data-about-secondary data-cursor="view">
-            <img src="/images/about-secondary.svg" alt="Detail of salon tools and soft textures" width="500" height="500" loading="lazy" />
+            <img src="/images/about-secondary.webp" alt="Detail of salon tools and soft textures" width="1792" height="1792" loading="lazy" />
           </div>
         </div>
       </section>
@@ -248,7 +259,7 @@
       <!-- MANIFESTO -->
       <section class="manifesto" data-manifesto>
         <div class="manifesto__media">
-          <img src="/images/manifesto-bg.svg" alt="" width="1920" height="1080" loading="lazy" data-manifesto-img />
+          <img src="/images/manifesto-bg.webp" alt="" width="3840" height="2160" loading="lazy" data-manifesto-img />
           <div class="manifesto__overlay"></div>
         </div>
         <div class="manifesto__content">
@@ -290,7 +301,7 @@
       <!-- BOOKING -->
       <section class="booking" data-booking-section>
         <div class="booking__media">
-          <img src="/images/booking-bg.svg" alt="" width="1920" height="1080" loading="lazy" data-parallax="0.88" />
+          <img src="/images/booking-bg.webp" alt="" width="3840" height="2160" loading="lazy" data-parallax="0.88" />
           <div class="booking__overlay"></div>
         </div>
         <svg class="deco-arc deco-arc--booking" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">

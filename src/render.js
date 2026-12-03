@@ -1,5 +1,5 @@
 import { config } from "./config.js";
-import { services, features, gallery, testimonials } from "./content.js";
+import { services, features, gallery, testimonials, footer } from "./content.js";
 
 const el = (tag, className, html) => {
   const node = document.createElement(tag);
@@ -15,7 +15,7 @@ function renderServices() {
     const card = el("article", "service-card");
     card.innerHTML = `
       <div class="service-card__media" data-cursor="view">
-        <img src="${item.image}" alt="${item.title} service at ${config.salonName}" width="600" height="800" loading="lazy" />
+        <img src="${item.image}" alt="${item.title} service at ${config.salonName}" width="1792" height="2389" loading="lazy" />
       </div>
       <span class="service-card__num">${item.number}</span>
       <h3>${item.title}</h3>
@@ -48,11 +48,11 @@ function renderGallery() {
   const images = gallery.images;
   const half = Math.ceil(images.length / 2);
   const build = (list, host, offset) => {
-    list.forEach((src, i) => {
+    list.forEach((image, i) => {
       const item = el("figure", `gallery__item${(i + offset) % 2 === 0 ? " gallery__item--arch" : ""}`);
       item.setAttribute("data-cursor", "view");
       item.setAttribute("data-reveal", "arch");
-      item.innerHTML = `<img src="${src}" alt="Salon work — gallery image ${i + 1 + offset}" loading="lazy" width="800" height="1000" />`;
+      item.innerHTML = `<img src="${image.src}" alt="Salon work — gallery image ${i + 1 + offset}" loading="lazy" width="${image.width}" height="${image.height}" />`;
       host.appendChild(item);
     });
   };
@@ -76,12 +76,12 @@ function renderTestimonials() {
 function renderFooterThumbs() {
   const host = document.querySelector("[data-footer-thumbs]");
   if (!host) return;
-  gallery.images.slice(0, 6).forEach((src, i) => {
+  footer.thumbs.forEach((thumb, i) => {
     const img = el("img");
-    img.src = src;
+    img.src = thumb.src;
     img.alt = `Instagram thumbnail ${i + 1}`;
-    img.width = 300;
-    img.height = 300;
+    img.width = thumb.width;
+    img.height = thumb.height;
     img.loading = "lazy";
     host.appendChild(img);
   });

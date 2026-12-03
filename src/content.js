@@ -31,31 +31,31 @@ export const services = {
       number: "01",
       title: "Hair",
       description: "Cuts, blowouts, styling and treatments that celebrate your identity.",
-      image: "/images/service-hair.svg",
+      image: "/images/service-hair.webp",
     },
     {
       number: "02",
       title: "Color",
       description: "Coloring, lightening and transformation techniques with attention to every detail.",
-      image: "/images/service-color.svg",
+      image: "/images/service-color.webp",
     },
     {
       number: "03",
       title: "Nails",
       description: "Manicures, pedicures and special care for your hands and feet.",
-      image: "/images/service-nails.svg",
+      image: "/images/service-nails.webp",
     },
     {
       number: "04",
       title: "Brows",
       description: "Design and care to enhance the natural harmony of your face.",
-      image: "/images/service-brows.svg",
+      image: "/images/service-brows.webp",
     },
     {
       number: "05",
       title: "Treatments",
       description: "Moments of care and restoration to support the health and beauty of your hair.",
-      image: "/images/service-treatments.svg",
+      image: "/images/service-treatments.webp",
     },
   ],
 };
@@ -92,15 +92,17 @@ export const gallery = {
   title: "Every detail tells a *story*.",
   subtitle: "Explore a glimpse of our work and discover the possibilities for your next transformation.",
   cta: "Follow us on Instagram",
+  // Intrinsic sizes keep the real proportions (and prevent layout shift).
+  // gallery-1 has no photo yet, so it keeps the original placeholder.
   images: [
-    "/images/gallery-1.svg",
-    "/images/gallery-2.svg",
-    "/images/gallery-3.svg",
-    "/images/gallery-4.svg",
-    "/images/gallery-5.svg",
-    "/images/gallery-6.svg",
-    "/images/gallery-7.svg",
-    "/images/gallery-8.svg",
+    { src: "/images/gallery-1.svg", width: 900, height: 1200, placeholder: true },
+    { src: "/images/gallery-2.webp", width: 1792, height: 1792 },
+    { src: "/images/gallery-3.webp", width: 1792, height: 2389 },
+    { src: "/images/gallery-4.webp", width: 1792, height: 2400 },
+    { src: "/images/gallery-5.webp", width: 1792, height: 1792 },
+    { src: "/images/gallery-6.webp", width: 1792, height: 2240 },
+    { src: "/images/gallery-7.webp", width: 1792, height: 2400 },
+    { src: "/images/gallery-8.webp", width: 1792, height: 1792 },
   ],
 };
 
@@ -141,6 +143,15 @@ export const location = {
 export const footer = {
   tagline: "Beauty in every detail. Care in every moment.",
   copyright: "© 2026 {salonName}. All rights reserved.",
+  // footer-6 has no photo yet, so it keeps the original placeholder.
+  thumbs: [
+    { src: "/images/footer-1.webp", width: 800, height: 800 },
+    { src: "/images/footer-2.webp", width: 800, height: 800 },
+    { src: "/images/footer-3.webp", width: 800, height: 800 },
+    { src: "/images/footer-4.webp", width: 800, height: 800 },
+    { src: "/images/footer-5.webp", width: 800, height: 800 },
+    { src: "/images/footer-6.svg", width: 300, height: 300, placeholder: true },
+  ],
 };
 
 export const nav = ["About", "Services", "Why Us", "Gallery", "Reviews", "Contact"];
