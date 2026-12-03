@@ -5,7 +5,7 @@ export function initLocation({ gsap }) {
 
   const mm = gsap.matchMedia();
   mm.add("(prefers-reduced-motion: no-preference)", () => {
-    gsap.from(section.querySelectorAll(".h2, .eyebrow, .section-sub"), {
+    gsap.from(section.querySelectorAll(".eyebrow, .section-sub"), {
       y: 30,
       opacity: 0,
       duration: 0.8,

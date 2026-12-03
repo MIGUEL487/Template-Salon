@@ -14,12 +14,13 @@ function renderServices() {
   services.items.forEach((item) => {
     const card = el("article", "service-card");
     card.innerHTML = `
-      <div class="service-card__media">
+      <div class="service-card__media" data-cursor="view">
         <img src="${item.image}" alt="${item.title} service at ${config.salonName}" width="600" height="800" loading="lazy" />
       </div>
       <span class="service-card__num">${item.number}</span>
       <h3>${item.title}</h3>
       <p>${item.description}</p>
+      <span class="service-card__arrow" aria-hidden="true">→</span>
     `;
     host.appendChild(card);
   });
@@ -49,6 +50,8 @@ function renderGallery() {
   const build = (list, host, offset) => {
     list.forEach((src, i) => {
       const item = el("figure", `gallery__item${(i + offset) % 2 === 0 ? " gallery__item--arch" : ""}`);
+      item.setAttribute("data-cursor", "view");
+      item.setAttribute("data-reveal", "arch");
       item.innerHTML = `<img src="${src}" alt="Salon work — gallery image ${i + 1 + offset}" loading="lazy" width="800" height="1000" />`;
       host.appendChild(item);
     });

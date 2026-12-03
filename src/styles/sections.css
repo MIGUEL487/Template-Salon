@@ -1,48 +1,322 @@
 /* Section-level refinements that sit on top of layout.css */
 
-/* Cursor label for gallery (desktop only) */
-.gallery__cursor {
+/* ── Preloader ────────────────────────────────────────────── */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  color: var(--ink);
+  will-change: clip-path;
+}
+
+.preloader__inner {
+  overflow: hidden;
+  padding-block: 0.15em;
+}
+
+.preloader__mark {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 3.2rem);
+  letter-spacing: 0.02em;
+  will-change: transform, opacity;
+}
+
+/* ── Scroll progress ──────────────────────────────────────── */
+.scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 70;
-  display: none;
-  padding: 0.55rem 1rem;
-  border-radius: var(--radius-pill);
-  background: var(--mulberry);
-  color: var(--ivory);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  right: 0;
+  z-index: 150;
+  height: 2px;
   pointer-events: none;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: opacity 0.3s;
 }
 
-@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
-  .gallery__cursor {
-    display: block;
+.scroll-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--mulberry);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* ── Custom cursor ────────────────────────────────────────── */
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform;
+}
+
+.cursor__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(247, 241, 234, 0.9);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 12px 30px rgba(35, 26, 29, 0.16);
+  transform: scale(0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cursor__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mulberry-deep);
+  opacity: 0;
+  transform: translateY(6px);
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor [data-cursor],
+  .has-custom-cursor .btn,
+  .has-custom-cursor .nav a,
+  .has-custom-cursor .mobile-menu a,
+  .has-custom-cursor .footer__nav a,
+  .has-custom-cursor .menu-toggle,
+  .has-custom-cursor .testimonials__controls button,
+  .has-custom-cursor .testimonials__stage {
+    cursor: none;
   }
 }
 
-/* Slight stagger base states (JS overrides) */
+/* ── Marquee ──────────────────────────────────────────────── */
+.marquee {
+  position: relative;
+  overflow: clip;
+  padding: clamp(1.1rem, 2vw, 1.8rem) 0;
+  background: var(--sand);
+  border-block: 1px solid rgba(35, 26, 29, 0.08);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee__run {
+  display: block;
+  padding-right: 0.4em;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ── Decorative arcs ──────────────────────────────────────── */
+.deco-arc {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.deco-arc path {
+  fill: none;
+  stroke: rgba(106, 59, 80, 0.18);
+  stroke-width: 1;
+}
+
+.deco-arc--about {
+  right: 2%;
+  left: auto;
+  width: min(56%, 46rem);
+  height: 100%;
+}
+
+.deco-arc--booking path {
+  stroke: rgba(247, 241, 234, 0.22);
+}
+
+.deco-arc--booking {
+  z-index: 1;
+}
+
+.about > .about__text,
+.about > .about__media {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Text split ───────────────────────────────────────────── */
+.split-line {
+  display: block;
+  overflow: hidden;
+}
+
+/* Section anchors for scroll-tone overlays */
+.services,
+.features,
+.gallery {
+  position: relative;
+}
+
+/* ── Service cards ────────────────────────────────────────── */
+.service-card {
+  position: relative;
+}
+
+.service-card__media {
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  will-change: transform;
+}
+
+.service-card h3 {
+  position: relative;
+  width: fit-content;
+}
+
+.service-card h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: var(--mulberry);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.service-card__arrow {
+  position: absolute;
+  right: 0;
+  bottom: 0.4rem;
+  font-size: 1.1rem;
+  color: var(--mulberry);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .service-card__media {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 50px rgba(35, 26, 29, 0.16);
+  }
+  .service-card:hover .service-card__media img {
+    transform: scale(1.06);
+  }
+  .service-card:hover h3::after {
+    transform: scaleX(1);
+  }
+  .service-card:hover .service-card__arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Gallery cursor none (data-cursor handled globally) ───── */
+.gallery__item,
+.about__main,
+.about__secondary,
+.service-card__media {
+  touch-action: manipulation;
+}
+
+/* ── Testimonial progress ─────────────────────────────────── */
+.testimonials__star {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.testimonials__progress {
+  width: min(14rem, 60%);
+  height: 1px;
+  margin: 1.6rem auto 0;
+  background: rgba(247, 241, 234, 0.25);
+  overflow: hidden;
+}
+
+.testimonials__progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--blush);
+  transform: scaleX(0.3333);
+  transform-origin: left center;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* ── Footer links ─────────────────────────────────────────── */
+.footer__wordmark .char {
+  display: inline-block;
+  will-change: transform;
+}
+
+.footer__nav a {
+  position: relative;
+  padding-bottom: 0.15rem;
+}
+
+.footer__nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.footer__nav a:hover::after,
+.footer__nav a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Stagger base states (JS overrides) */
 [data-hero-eyebrow],
 [data-hero-text],
 [data-hero-actions] {
   will-change: transform, opacity;
 }
 
-/* Announcement hide on scroll (JS toggles) */
-.announcement.is-hidden {
-  transform: translateY(-100%);
-}
-
-.announcement {
-  transition: transform 0.4s var(--ease-out);
-}
-
 /* Prevent layout shift in testimonial stage */
 .testimonials__slides {
   contain: layout paint;
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .preloader {
+    display: none !important;
+  }
+  .service-card:hover .service-card__media,
+  .service-card:hover .service-card__media img {
+    transform: none !important;
+  }
+  .marquee {
+    transform: none !important;
+  }
 }

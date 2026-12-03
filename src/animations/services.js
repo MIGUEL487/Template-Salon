@@ -49,6 +49,25 @@ export function initServices({ gsap, ScrollTrigger }) {
           scrub: true,
         },
       });
+
+      const media = card.querySelector(".service-card__media");
+      if (media) {
+        gsap.fromTo(
+          media,
+          { clipPath: "inset(0 0 100% 0 round 999px 999px 28px 28px)" },
+          {
+            clipPath: "inset(0 0 0% 0 round 999px 999px 28px 28px)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: card,
+              containerAnimation: tween,
+              start: "left 92%",
+              end: "center center",
+              scrub: true,
+            },
+          }
+        );
+      }
     });
 
     return () => {

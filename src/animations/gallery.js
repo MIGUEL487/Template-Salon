@@ -1,4 +1,4 @@
-export function initGallery({ gsap }) {
+export function initGallery({ gsap, lenis, reduced }) {
   const section = document.querySelector("[data-gallery]");
   if (!section) return;
   const rowA = section.querySelector("[data-gallery-row-a]");
@@ -31,8 +31,7 @@ export function initGallery({ gsap }) {
     );
 
     // Slight scale as items pass the viewport center
-    const items = section.querySelectorAll(".gallery__item");
-    items.forEach((item) => {
+    section.querySelectorAll(".gallery__item").forEach((item) => {
       gsap.fromTo(
         item,
         { scale: 1 },
@@ -50,23 +49,19 @@ export function initGallery({ gsap }) {
     });
   });
 
-  // Cursor label (desktop only)
-  const cursor = document.querySelector(".gallery__cursor");
-  if (!cursor) return;
-  const fine = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 769px)");
-  if (!fine.matches) return;
+  // Skew follows the scroll velocity and eases back to zero
+  if (!reduced && lenis && lenis.on) {
+    let target = 0;
+    let current = 0;
 
-  const move = (e) => {
-    cursor.style.left = `${e.clientX}px`;
-    cursor.style.top = `${e.clientY}px`;
-  };
+    lenis.on("scroll", (e) => {
+      target = gsap.utils.clamp(-3, 3, (e.velocity || 0) * 0.14);
+    });
 
-  section.addEventListener("mouseenter", () => {
-    cursor.style.opacity = "1";
-    window.addEventListener("mousemove", move);
-  });
-  section.addEventListener("mouseleave", () => {
-    cursor.style.opacity = "0";
-    window.removeEventListener("mousemove", move);
-  });
+    gsap.ticker.add(() => {
+      target *= 0.92;
+      current += (target - current) * 0.1;
+      gsap.set([rowA, rowB], { skewY: current });
+    });
+  }
 }

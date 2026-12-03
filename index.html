@@ -17,14 +17,63 @@
     />
     <meta property="og:image" content="/images/hero-bg.svg" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>
+      /* Critical preloader shell so the first paint never flashes the hero */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-items: center;
+        background: var(--ivory, #f7f1ea);
+        color: var(--ink, #2a2420);
+      }
+      .preloader__inner {
+        overflow: hidden;
+        padding-block: 0.15em;
+      }
+      .preloader__mark {
+        display: block;
+        font-family: var(--font-display, "Cormorant Garamond", serif);
+        font-size: clamp(1.6rem, 5vw, 3.2rem);
+        letter-spacing: 0.02em;
+      }
+    </style>
   </head>
   <body>
+    <div class="preloader" data-preloader aria-hidden="true">
+      <div class="preloader__inner">
+        <span class="preloader__mark" data-preloader-mark>Maison Aurelle</span>
+      </div>
+    </div>
+    <script>
+      // Skip the curtain for repeat visits and for reduced-motion visitors.
+      (function () {
+        var el = document.querySelector("[data-preloader]");
+        if (!el) return;
+        var skip = false;
+        try {
+          skip = sessionStorage.getItem("salon-preloader") === "1";
+        } catch (err) {
+          skip = false;
+        }
+        if (!skip && window.matchMedia("(prefers-reduced-motion: reduce)").matches) skip = true;
+        if (skip) el.remove();
+        // Safety net: if the bundle never boots, do not leave the page covered.
+        else
+          setTimeout(function () {
+            var stuck = document.querySelector("[data-preloader]");
+            if (stuck) stuck.remove();
+          }, 2500);
+      })();
+    </script>
+
     <div class="announcement" data-announcement>
       <p>Now booking for the season — limited appointments each week.</p>
     </div>
 
     <header class="site-header" data-header>
-      <a class="brand" href="#top" data-wordmark>Maison Aurelle</a>
+      <a class="brand" href="#top"><span class="brand__inner" data-wordmark>Maison Aurelle</span></a>
       <nav class="nav" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#services">Services</a>
@@ -32,11 +81,13 @@
         <a href="#gallery">Gallery</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
+        <span class="nav__pill" aria-hidden="true"></span>
       </nav>
-      <a class="btn btn--pill btn--header" href="#" data-booking>Book Now</a>
+      <a class="btn btn--pill btn--header" href="#" data-booking><span class="btn__label">Book Now</span></a>
       <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
         <span></span><span></span>
       </button>
+      <span class="site-header__line" data-header-line aria-hidden="true"></span>
     </header>
 
     <div class="mobile-menu" data-mobile-menu aria-hidden="true">
@@ -67,7 +118,7 @@
           <div class="hero__overlay" data-hero-overlay></div>
         </div>
 
-        <div class="hero__content">
+        <div class="hero__content" data-hero-content>
           <p class="eyebrow hero__eyebrow" data-hero-eyebrow>Beauty, care &amp; personality.</p>
           <h1 class="hero__title" data-hero-title>
             <span class="line"><span>Your beauty deserves a</span></span>
@@ -131,6 +182,10 @@
 
       <!-- ABOUT -->
       <section class="about" id="about" data-about>
+        <svg class="deco-arc deco-arc--about" viewBox="0 0 800 1000" aria-hidden="true" focusable="false">
+          <path data-arc d="M70 980 C 70 520, 260 170, 760 90" />
+          <path data-arc d="M130 980 C 130 560, 320 230, 790 150" />
+        </svg>
         <div class="about__text">
           <p class="eyebrow">A space made for you</p>
           <h2 class="h2" data-about-title>
@@ -145,13 +200,13 @@
           <p data-about-p>
             Here, every appointment is designed to help you feel good, confident and special.
           </p>
-          <a class="btn btn--pill btn--ghost" href="#gallery">Discover our space <span class="arrow">→</span></a>
+          <a class="btn btn--pill btn--ghost" href="#gallery"><span class="btn__label">Discover our space <span class="arrow">→</span></span></a>
         </div>
         <div class="about__media">
-          <div class="about__main" data-about-main>
+          <div class="about__main" data-about-main data-cursor="view">
             <img src="/images/about-main.svg" alt="Stylist caring for a client's hair in a warm, elegant salon" width="900" height="1125" loading="lazy" />
           </div>
-          <div class="about__secondary" data-about-secondary>
+          <div class="about__secondary" data-about-secondary data-cursor="view">
             <img src="/images/about-secondary.svg" alt="Detail of salon tools and soft textures" width="500" height="500" loading="lazy" />
           </div>
         </div>
@@ -179,8 +234,16 @@
           <div class="gallery__row" data-gallery-row-a></div>
           <div class="gallery__row" data-gallery-row-b></div>
         </div>
-        <a class="btn btn--pill btn--ghost" href="#" data-instagram>Follow us on Instagram <span class="arrow">→</span></a>
+        <a class="btn btn--pill btn--ghost" href="#" data-instagram><span class="btn__label">Follow us on Instagram <span class="arrow">→</span></span></a>
       </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" data-marquee aria-hidden="true">
+        <div class="marquee__track" data-marquee-track>
+          <span class="marquee__run">Hair · Color · Nails · Brows · Treatments ·</span>
+          <span class="marquee__run">Hair · Color · Nails · Brows · Treatments ·</span>
+        </div>
+      </div>
 
       <!-- MANIFESTO -->
       <section class="manifesto" data-manifesto>
@@ -212,7 +275,7 @@
           <h2 class="h2">Kind words from those who've been <em>here</em>.</h2>
           <p class="section-sub">See what our clients say about their experience with us.</p>
         </div>
-        <div class="testimonials__stage" data-testimonials-stage aria-live="polite">
+        <div class="testimonials__stage" data-testimonials-stage data-cursor="drag" aria-live="polite">
           <div class="testimonials__stars" aria-label="5 out of 5 stars">★★★★★</div>
           <div class="testimonials__slides" data-testimonials-slides></div>
           <div class="testimonials__controls">
@@ -220,20 +283,25 @@
             <span data-testimonial-count>01 / 03</span>
             <button type="button" data-testimonial-next aria-label="Next testimonial">→</button>
           </div>
+          <div class="testimonials__progress" aria-hidden="true"><i data-testimonial-progress></i></div>
         </div>
       </section>
 
       <!-- BOOKING -->
       <section class="booking" data-booking-section>
         <div class="booking__media">
-          <img src="/images/booking-bg.svg" alt="" width="1920" height="1080" loading="lazy" />
+          <img src="/images/booking-bg.svg" alt="" width="1920" height="1080" loading="lazy" data-parallax="0.88" />
           <div class="booking__overlay"></div>
         </div>
+        <svg class="deco-arc deco-arc--booking" viewBox="0 0 1600 900" aria-hidden="true" focusable="false">
+          <path data-arc d="M-40 940 C 220 520, 640 240, 1640 200" />
+          <path data-arc d="M40 960 C 300 600, 720 320, 1680 280" />
+        </svg>
         <div class="booking__content">
           <p class="eyebrow">Your next moment starts here</p>
           <h2 class="h2">Shall we reserve a <em>moment</em> for you?</h2>
           <p>Choose your service, find the best time and come enjoy a special experience.</p>
-          <a class="btn btn--pill btn--light btn--magnetic" href="#" data-booking>Book via WhatsApp</a>
+          <a class="btn btn--pill btn--light btn--magnetic" href="#" data-booking><span class="btn__label">Book via WhatsApp</span></a>
           <p class="booking__aux" data-booking-aux>We're waiting for you!</p>
         </div>
       </section>
@@ -275,8 +343,6 @@
         <a href="#contact">Contact</a>
       </nav>
     </footer>
-
-    <div class="gallery__cursor" aria-hidden="true">View</div>
 
     <script type="module" src="/src/main.js"></script>
   </body>

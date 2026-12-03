@@ -36,6 +36,7 @@ export function initAbout({ gsap }) {
           clipPath: "inset(0 0 0 0%)",
           duration: 1.3,
           ease: "power3.inOut",
+          onComplete: () => gsap.set(main, { clearProps: "clipPath" }),
           scrollTrigger: { trigger: main, start: "top 80%" },
         }
       );
@@ -62,6 +63,18 @@ export function initAbout({ gsap }) {
           yPercent: -14,
           ease: "none",
           scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
+        }
+      );
+
+      gsap.fromTo(
+        secondary,
+        { clipPath: "circle(0% at 50% 50%)" },
+        {
+          clipPath: "circle(75% at 50% 50%)",
+          duration: 1.1,
+          ease: "power3.inOut",
+          onComplete: () => gsap.set(secondary, { clearProps: "clipPath" }),
+          scrollTrigger: { trigger: secondary, start: "top 88%", once: true },
         }
       );
     }

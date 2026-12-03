@@ -19,7 +19,7 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -84,6 +84,9 @@ em {
 .btn {
   --btn-bg: var(--mulberry);
   --btn-fg: var(--ivory);
+  --btn-hover-bg: var(--mulberry-deep);
+  --btn-hover-fg: var(--ivory);
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
@@ -95,9 +98,43 @@ em {
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  isolation: isolate;
+  overflow: hidden;
   transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out),
     transform 0.4s var(--ease-out);
   will-change: transform;
+}
+
+/* Fill grows from the pointer entry point (custom properties set in JS) */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-hover-bg);
+  clip-path: circle(0% at var(--mx, 50%) var(--my, 50%));
+  transition: clip-path 0.55s var(--ease-out);
+}
+
+.btn:hover::before {
+  clip-path: circle(150% at var(--mx, 50%) var(--my, 50%));
+}
+
+.btn:hover {
+  color: var(--btn-hover-fg);
+}
+
+.btn__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn:active .btn__label {
+  transform: scale(0.97);
 }
 
 .btn .arrow {
@@ -112,17 +149,16 @@ em {
 .btn--light {
   --btn-bg: var(--ivory);
   --btn-fg: var(--mulberry-deep);
+  --btn-hover-bg: var(--mulberry);
+  --btn-hover-fg: var(--ivory);
 }
 
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
+  --btn-hover-bg: var(--ink);
+  --btn-hover-fg: var(--ivory);
   box-shadow: inset 0 0 0 1px rgba(35, 26, 29, 0.28);
-}
-
-.btn--ghost:hover {
-  --btn-bg: var(--ink);
-  --btn-fg: var(--ivory);
 }
 
 .btn--pill {
